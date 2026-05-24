@@ -1,0 +1,6 @@
+apiVersion: v2
+name: kyuubi-operator
+description: Kubernetes Operator for per-workspace Apache Kyuubi (kyuubi-kubernetes-operator)
+type: application
+version: 0.0.1
+appVersion: "0.0.1-SNAPSHOT"

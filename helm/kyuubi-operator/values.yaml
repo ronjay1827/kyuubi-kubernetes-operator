@@ -1,0 +1,17 @@
+image:
+  repository: skhynix/kyuubi-kubernetes-operator
+  tag: 0.0.1-SNAPSHOT
+  pullPolicy: IfNotPresent
+
+serviceAccount:
+  name: kyuubi-operator
+
+installCRD: true
+
+resources:
+  limits:
+    cpu: 500m
+    memory: 512Mi
+  requests:
+    cpu: 100m
+    memory: 256Mi

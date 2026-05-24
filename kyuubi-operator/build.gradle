@@ -1,0 +1,46 @@
+plugins {
+  id 'com.gradleup.shadow'
+}
+
+dependencies {
+  implementation project(":kyuubi-operator-api")
+  implementation project(":kyuubi-submission-worker")
+  implementation(libs.operator.framework) {
+    exclude group: 'io.fabric8'
+  }
+  implementation(libs.kubernetes.client)
+  implementation(libs.kubernetes.httpclient.vertx)
+  implementation(libs.slf4j.api)
+  implementation(libs.slf4j.simple)
+  annotationProcessor(libs.lombok)
+  compileOnly(libs.lombok)
+
+  testImplementation(platform(libs.junit.bom))
+  testImplementation(libs.junit.jupiter)
+  testImplementation(libs.mockito.core)
+  testImplementation(libs.kubernetes.server.mock) {
+    exclude group: 'io.fabric8'
+  }
+  testImplementation(libs.kube.api.test.client.inject)
+  testImplementation(libs.operator.framework.junit5) {
+    exclude group: 'io.fabric8'
+  }
+  testRuntimeOnly(libs.junit.platform.launcher)
+}
+
+shadowJar {
+  archiveClassifier.set('')
+  mergeServiceFiles()
+  transform(com.github.jengelman.gradle.plugins.shadow.transformers.Log4j2PluginsCacheFileTransformer)
+  manifest {
+    attributes 'Main-Class': 'com.skhynix.kyuubi.k8s.operator.KyuubiOperator'
+  }
+}
+
+jar {
+  manifest {
+    attributes 'Main-Class': 'com.skhynix.kyuubi.k8s.operator.KyuubiOperator'
+  }
+}
+
+build.dependsOn shadowJar

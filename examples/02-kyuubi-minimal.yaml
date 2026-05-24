@@ -1,0 +1,29 @@
+apiVersion: kyuubi.skhynix.com/v1
+kind: KyuubiCluster
+metadata:
+  name: demo-kyuubi
+  namespace: user-demo
+spec:
+  kyuubiVersion: "1.10.3"
+  sparkVersion: "3.5.6"
+  # Apache 공식 이미지 (Docker Hub). authentication=NONE 모드라 JWT 없이도 동작
+  image: apache/kyuubi:1.10.3-spark
+  imagePullPolicy: IfNotPresent
+  replicas: 1
+  serviceAccount: demo-kyuubi-sa
+  autoStop:
+    enabled: true
+    idleMinutes: 10
+  ports:
+    thrift: 10009
+    rest: 10099
+    sparkConnect: 15002
+  resources:
+    limits:
+      cpu: "1"
+      memory: "1Gi"
+    requests:
+      cpu: "200m"
+      memory: "512Mi"
+  auth:
+    type: NONE

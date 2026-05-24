@@ -1,0 +1,11 @@
+dependencies {
+  api(project(":kyuubi-operator-api"))
+  api(libs.kubernetes.client)
+  api(libs.slf4j.api)
+  annotationProcessor(libs.lombok)
+  compileOnly(libs.lombok)
+
+  testImplementation(platform(libs.junit.bom))
+  testImplementation(libs.junit.jupiter)
+  testRuntimeOnly(libs.junit.platform.launcher)
+}

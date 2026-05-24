@@ -1,0 +1,39 @@
+apiVersion: kyuubi.skhynix.com/v1
+kind: KyuubiCluster
+metadata:
+  name: x0172506-kyuubi
+  namespace: user-x0172506
+spec:
+  kyuubiVersion: "1.10.3"
+  sparkVersion: "3.5.6"
+  image: registry.example.com/kyuubi:1.10.3-spark3.5.6
+  replicas: 1
+  serviceAccount: x0172506
+  autoStop:
+    enabled: true
+    idleMinutes: 30
+  ports:
+    thrift: 10009
+    rest: 10099
+    sparkConnect: 15002
+  engineSpec:
+    driver:
+      cores: 2
+      memory: "4g"
+    executor:
+      cores: 2
+      memory: "2g"
+      instances: 3
+    sparkConf:
+      spark.sql.extensions: "org.apache.iceberg.spark.extensions.IcebergSparkSessionExtensions"
+      spark.sql.catalog.spark_catalog.type: "hive"
+  resources:
+    limits:
+      cpu: "4"
+      memory: "8Gi"
+    requests:
+      cpu: "1"
+      memory: "2Gi"
+  auth:
+    type: JWT
+    jwksUri: "https://keycloak.example.com/realms/datalake/protocol/openid-connect/certs"
